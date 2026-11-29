@@ -15,7 +15,7 @@
                         <img src="{{ asset('logo.jpeg') }}" alt="Logo" class="w-full h-full object-cover" onerror="this.src='https://ui-avatars.com/api/?name=Budidaya+Bibit&background=0D8ABC&color=fff'">
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-1">Selamat Datang!</h2>
-                    <p class="text-slate-500 text-sm">Masuk dengan Google SSO atau akun demo Anda.</p>
+                    <p class="text-slate-500 text-sm">Masuk dengan Google SSO atau email Anda.</p>
                 </div>
 
                 @if ($errors->any())
@@ -56,7 +56,7 @@
                     @csrf
                     <div>
                         <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5" for="email">Email</label>
-                        <input type="email" name="email" id="email" value="{{ old('email') }}" required placeholder="admin@admin.com" 
+                        <input type="email" name="email" id="email" value="{{ old('email') }}" required placeholder="nama@email.com" 
                             class="input input-bordered w-full rounded-2xl bg-slate-50 focus:bg-white text-slate-800 border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 h-12 text-sm transition-all">
                     </div>
 
@@ -79,37 +79,8 @@
                         Masuk
                     </button>
                 </form>
-
-                <!-- Demo Account Fast Fill Box -->
-                <div class="mt-6 pt-5 border-t border-slate-100 bg-slate-50/80 -mx-4 -mb-4 p-5 rounded-b-[2rem]">
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 text-center mb-3">⚡ Akses Cepat Demo Akun</p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="fillCredentials('admin@admin.com', 'password')" class="btn btn-sm btn-outline border-slate-300 hover:bg-primary hover:border-primary rounded-xl text-xs font-medium normal-case flex items-center justify-center gap-1.5 h-10">
-                            <span>👑</span>
-                            <div class="text-left">
-                                <span class="font-bold block leading-none">Admin</span>
-                                <span class="text-[10px] text-slate-400">admin@admin.com</span>
-                            </div>
-                        </button>
-                        <button type="button" onclick="fillCredentials('user@user.com', 'password')" class="btn btn-sm btn-outline border-slate-300 hover:bg-primary hover:border-primary rounded-xl text-xs font-medium normal-case flex items-center justify-center gap-1.5 h-10">
-                            <span>🛒</span>
-                            <div class="text-left">
-                                <span class="font-bold block leading-none">Pelanggan</span>
-                                <span class="text-[10px] text-slate-400">user@user.com</span>
-                            </div>
-                        </button>
-                    </div>
-                    <p class="text-[11px] text-slate-400 text-center mt-2.5">Password default: <code class="bg-white px-1 py-0.5 rounded border border-slate-200 font-mono text-slate-600">password</code></p>
-                </div>
             </div>
         </div>
     </div>
 </div>
-
-<script>
-function fillCredentials(email, password) {
-    document.getElementById('email').value = email;
-    document.getElementById('password').value = password;
-}
-</script>
 @endsection

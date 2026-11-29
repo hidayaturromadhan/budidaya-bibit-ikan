@@ -19,6 +19,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (app()->environment('production')) {
+            \Illuminate\Support\Facades\URL::forceScheme('https');
+        }
+
         \Illuminate\Support\Facades\View::composer('layouts.app', function ($view) {
             $categories = \App\Models\FishSeed::where('is_active', true)->whereNotNull('category')->distinct()->pluck('category');
             $view->with('categories', $categories);

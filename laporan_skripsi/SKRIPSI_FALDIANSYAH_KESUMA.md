@@ -218,7 +218,7 @@ Aplikasi dibangun dengan pola Model-View-Controller (MVC) pada Laravel 12. Setia
 
 ### 3.3.2 Use Case Diagram
 
-Sistem membagi aktor menjadi dua peran utama yaitu Pelanggan (customer) dan Administrator (admin). Pelanggan dapat mengakses katalog, mencari produk, login menggunakan Google SSO maupun akun demo, mengelola keranjang, melakukan checkout dan pembayaran Midtrans, serta memantau riwayat pesanan dan nomor resi. Administrator memiliki hak akses terpisah untuk mengakses dashboard statistik, mengelola data bibit ikan, mengatur variasi ukuran dan harga, mengelola stok dan riwayat mutasi, memproses status pesanan beserta nomor resi, serta melihat laporan penjualan dan stok. Pembagian hak akses tersebut digambarkan pada Gambar 3.3.
+Sistem membagi aktor menjadi dua peran utama yaitu Pelanggan (customer) dan Administrator (admin). Pelanggan dapat mengakses katalog, mencari produk, login menggunakan Google SSO maupun email terdaftar, mengelola keranjang, melakukan checkout dan pembayaran Midtrans, serta memantau riwayat pesanan dan nomor resi. Administrator memiliki hak akses terpisah untuk mengakses dashboard statistik, mengelola data bibit ikan, mengatur variasi ukuran dan harga, mengelola stok dan riwayat mutasi, memproses status pesanan beserta nomor resi, serta melihat laporan penjualan dan stok. Pembagian hak akses tersebut digambarkan pada Gambar 3.3.
 
 
 ![Gambar 3. 3 Use Case Diagram Sistem Penjualan Budidaya Ikan](diagrams/fig_3_3_usecase.png)
@@ -296,7 +296,7 @@ Website penjualan budidaya bibit ikan air tawar (Gopal Fish) telah selesai diban
 
 ### 4.1.1 Implementasi Autentikasi Single Sign-On (SSO) Google dan Keamanan Login
 
-Mekanisme autentikasi dikelola oleh AuthController dengan memanfaatkan paket Laravel Socialite untuk protokol OAuth 2.0/OpenID Connect. Halaman masuk (Gambar 4.1) menyediakan tombol utama "Lanjutkan dengan Google" serta formulir login email/kata sandi (termasuk akses cepat akun demo Admin dan Pelanggan untuk keperluan demonstrasi). Ketika tombol Google diklik, pengguna diarahkan menuju halaman otorisasi resmi Google Accounts untuk aplikasi gopal fish (Gambar 4.2).
+Mekanisme autentikasi dikelola oleh AuthController dengan memanfaatkan paket Laravel Socialite untuk protokol OAuth 2.0/OpenID Connect. Halaman masuk (Gambar 4.1) menyediakan tombol utama "Lanjutkan dengan Google" serta formulir login standar menggunakan email dan kata sandi bagi pengguna maupun administrator. Ketika tombol Google diklik, pengguna diarahkan menuju halaman otorisasi resmi Google Accounts untuk aplikasi gopal fish (Gambar 4.2).
 
 
 ![Gambar 4. 1 Halaman Login dengan Google SSO dan Form Email](screenshots/01_halaman_login_sso.png)
